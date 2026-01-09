@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS TAsks PAge4</title>
+<style>
+.cards {
+  display: flex;
+  gap: 10px;
+}
+.card {
+  width: 150px;
+  padding: 20px;
+  background: #eee;
+  transition: transform 0.4s;
+}
+.card:hover {
+  transform: translateY(-10px);
+}
+@media (max-width:600px) {
+  .cards { flex-direction: column; }
+}
+.container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.box {
+  padding: 20px;
+  background: lightblue;
+  margin: 5px;
+}
+@media (max-width:600px) {
+  .container {
+    display: flex;
+    flex-direction: column;
+  }
+}
+.sidebar {
+  background: #333;
+  color: white;
+  width: 200px;
+  position: fixed;
+  left: -200px;
+  top: 0;
+  height: 100%;
+  transition: left 0.5s;
+}
+.sidebar.show {
+  left: 0;
+}
+@media (min-width:601px) {
+  .sidebar { display: none; }
+}
+.box1 {
+  width: 100px;
+  height: 100px;
+  background: coral;
+  transition: all 0.5s;
+}
+@media (max-width:600px) {
+  .box1 {
+    width: 100%;
+  }
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 10px;
+}
+.gallery img {
+  width: 50%;
+  transition: transform 0.4s;
+}
+.gallery img:hover {
+  transform: scale(1.2);
+}
+.box2 {
+  width: 40px;
+  height: 40px;
+  background: red;
+  animation: moveRight 2s infinite alternate;
+}
+@keyframes moveRight {
+  to { transform: translateX(200px); }
+}
+@media (max-width:600px) {
+  @keyframes moveRight {
+    to { transform: translateY(200px); }
+  }
+}
+.text {
+  font-size: 24px;
+  animation: fade 2s infinite;
+}
+@keyframes fade {
+  50% { opacity: 0; }
+}
+@media (max-width:600px) {
+  .text {
+    animation: slide 2s infinite;
+  }
+  @keyframes slide {
+    50% { transform: translateX(50px); }
+  }
+}
+.banner {
+  background: navy;
+  color: white;
+  padding: 40px;
+  text-align: center;
+}
+.banner h1 {
+  animation: pop 5s;
+}
+@keyframes pop {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+.box3 {
+  width: 50px;
+  height: 50px;
+  background: green;
+  animation: bounce 1s infinite;
+}
+@keyframes bounce {
+  50% { transform: translateY(-60px); }
+}
+@media (max-width:600px) {
+  @keyframes bounce {
+    50% { transform: translateY(-20px); }
+  }
+}
+.btn {
+  padding: 15px 30px;
+  background: orange;
+  transition: transform 0.4s;
+}
+.btn:hover {
+  transform: scale(1.2);
+}
+@media (max-width:600px) {
+  .btn:hover {
+    transform: rotate(10deg);
+  }
+}
+</style>
+</head>
+<body>
+    <u>31. Create a responsive card layout with animated hover effects</u><br><br>
+    <div class="cards">
+  <div class="card">Card 1</div>
+  <div class="card">Card 2</div>
+</div><br><br><hr>
+
+
+<u>32. Switch from grid layout to flex layout using media queries</u><br><br>
+<div class="container">
+  <div class="box">1</div>
+  <div class="box">2</div>
+  <div class="box">3</div>
+</div><br><br><hr>
+
+
+<u>33. Create a sidebar that slides in only on mobile view</u><br><br>
+<button onclick="toggle()">Menu</button>
+<div class="sidebar">Sidebar</div>
+
+<script>
+function toggle() {
+  document.querySelector(".sidebar").classList.toggle("show");
+}
+</script><br><br><hr>
+
+
+<u>34. Animate layout reflow when screen size changes</u><br><br>
+<div class="box1"></div><br><br><hr>
+
+
+<u>35. Create a responsive image gallery with animated hover zoom</u><br><br>
+<div class="gallery">
+  <img src="Beautiful.jpg">
+  <img src="vetri.jpeg">
+</div><br><br><hr>
+
+
+<u>36. Use media queries to change keyframe animation direction</u><br><br>
+<div class="box2"></div><br><br><hr>
+
+
+<u>37. Create text that animates differently on mobile vs desktop</u><br><br>
+<p class="text">Responsive Text</p><br><br><hr>
+
+
+<u>38. Create a responsive banner with animated text</u><br><br>
+<div class="banner">
+  <h1>Welcome</h1>
+</div><br><br><hr>
+
+
+<u>39. Reduce animation motion when screen width is small</u><br><br>
+<div class="box3"></div><br><br><hr>
+
+
+<u>40. Create a responsive button with different hover animations per device</u><br><br>
+<button class="btn">Click Me</button>
+</body>
+</html>

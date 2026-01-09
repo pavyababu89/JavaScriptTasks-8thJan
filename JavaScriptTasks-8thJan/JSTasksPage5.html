@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS TAsks PAge5</title>
+<style>
+.box {
+  background: lightcoral;
+  height: 200px;
+  transition: height 0.5s;
+}
+@media (max-width:600px) {
+  .box {
+    height: 100px;
+  }
+}
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.modal-content {
+  background: white;
+  padding: 20px;
+  transform: scale(0);
+  transition: transform 0.4s;
+}
+.modal.show {
+  display: flex;
+}
+.modal.show .modal-content {
+  transform: scale(1);
+}
+.box1 {
+  width: 50px;
+  height: 50px;
+  background: teal;
+  animation: move 2s infinite ease-in;
+}
+@keyframes move {
+  to { transform: translateX(200px); }
+}
+@media (max-width:600px) {
+  .box1 {
+    animation-timing-function: linear;
+  }
+}
+footer a {
+  margin: 10px;
+  display: inline-block;
+  transition: transform 0.3s;
+}
+footer a:hover {
+  transform: translateY(-5px);
+}
+@media (max-width:600px) {
+  footer {
+    text-align: center;
+  }
+}
+.menu a {
+  margin: 10px;
+  display: inline-block;
+  transition: transform 0.4s;
+}
+.menu a:hover {
+  transform: scale(1.2);
+}
+@media (max-width:600px) {
+  .menu a:hover {
+    transform: translateX(10px);
+  }
+}
+.section {
+  height: 100px;
+  background: gold;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.section.show {
+  opacity: 1;
+}
+.box2 {
+  width: 80px;
+  height: 80px;
+  background: purple;
+  transition: background 0.4s;
+  animation: pulse 1.5s infinite;
+}
+.box2:hover {
+  background: pink;
+}
+@keyframes pulse {
+  50% { transform: scale(1.1); }
+}
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+}
+.card {
+  background: #ddd;
+  padding: 20px;
+  transition: transform 0.3s;
+}
+.card:hover {
+  transform: translateY(-10px);
+}
+@media (max-width:600px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+}
+.box3 {
+  width: 50px;
+  height: 50px;
+  background: red;
+}
+@media (min-width:601px) {
+  .box3 {
+    animation: spin 1s infinite;
+  }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.box4 {
+  width: 60px;
+  height: 60px;
+  background: blue;
+  animation: bounce 2s infinite;
+}
+@keyframes bounce {
+  50% { transform: translateY(-60px); }
+}
+@media (max-width:600px) {
+  .box4 {
+    animation-duration: 1s;
+  }
+}
+@media (min-width:901px) {
+  .box4 {
+    animation-duration: 3s;
+  }
+}
+</style>
+</head>
+<body>
+    <u>41. Animate height changes when layout switches between breakpoints</u><br><br>
+    <div class="box"></div><br><br><hr>
+
+    <u>42. Create a responsive modal with animated open/close effect</u><br><br>
+    <button onclick="openModal()">Open</button>
+<div class="modal" id="m">
+  <div class="modal-content">
+    Modal
+    <button onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<script>
+function openModal(){ m.classList.add("show"); }
+function closeModal(){ m.classList.remove("show"); }
+</script><br><br><hr>
+
+
+<u>43. Change animation timing function using media queries</u><br><br>
+<div class="box1"></div><br><br><hr>
+
+
+<u>44. Create a responsive footer with animated links</u><br><br>
+<footer>
+  <a href="#">Home</a>
+  <a href="#">About</a>
+</footer><br><br><hr>
+
+
+<u>45. Animate menu items differently based on screen size</u><br><br>
+<div class="menu">
+  <a href="#">Link1</a>
+  <a href="#">Link2</a>
+</div><br><br><hr>
+
+
+<u>46. Create a responsive section where animations trigger on scroll</u><br><br>
+<div style="height:600px"></div>
+<div class="section" id="sec">Scroll Me</div>
+
+<script>
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 300) {
+    sec.classList.add("show");
+  }
+});
+</script><br><br><hr>
+
+
+<u>47. Combine transition and keyframes in the same layout</u><br><br>
+<div class="box2"></div><br><br><hr>
+
+
+<u>48. Create a responsive dashboard layout with animated cards</u><br><br>
+<div class="dashboard">
+  <div class="card">A</div>
+  <div class="card">B</div>
+  <div class="card">C</div>
+</div><br><br><hr>
+
+
+<u>49. Create a page where animations are enabled only on desktop</u><br><br>
+<div class="box3"></div><br><br><hr>
+
+
+<u>50. Build a fully responsive page with adaptive animations for all screen sizes</u><br><br>
+<div class="box4"></div>
+
+</body>
+</html>

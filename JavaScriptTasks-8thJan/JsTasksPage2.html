@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Tasks Page2</title>
+<style>
+.box {
+  width: 50px;
+  height: 50px;
+  background: red;
+  animation: move 2s linear infinite;
+}
+.box:hover {
+  animation-play-state: paused;
+}
+@keyframes move {
+  from { transform: translateX(0); }
+  to { transform: translateX(300px); }
+}
+.box1 {
+  width: 50px;
+  height: 50px;
+  background: blue;
+  animation: spin 4s linear infinite;
+}
+.fast {
+  animation-duration: 1s;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.once {
+  width: 100px;
+  height: 50px;
+  background: green;
+  animation: fadeIn 1s forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.alt {
+  width: 50px;
+  height: 50px;
+  background: purple;
+  position: relative;
+  animation: slide 2s infinite alternate;
+}
+@keyframes slide {
+  from { left: 0; }
+  to { left: 200px; }
+}
+.delay {
+  width: 60px;
+  height: 60px;
+  background: orange;
+  animation: grow 1s ease forwards;
+  animation-delay: 2s;
+}
+@keyframes grow {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+.box2 {
+  width: 50px;
+  height: 50px;
+  background: teal;
+}
+.animate {
+  animation: jump 0.6s;
+}
+@keyframes jump {
+  50% { transform: translateY(-50px); }
+}
+.card {
+  width: 100px;
+  height: 100px;
+  background: pink;
+  transition: transform 0.5s;
+}
+.card:hover {
+  transform: scale(1.2) rotate(10deg);
+}
+.typing {
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid black;
+  animation: typing 3s steps(10) forwards;
+}
+@keyframes typing {
+  to { width: 200px; }
+}
+.gradient {
+  width: 200px;
+  height: 100px;
+  animation: bg 3s infinite alternate;
+}
+@keyframes bg {
+  from { background: linear-gradient(red, yellow); }
+  to { background: linear-gradient(blue, green); }
+}
+.box3 {
+  width: 60px;
+  height: 60px;
+  background: brown;
+}
+.shake {
+  animation: shake 0.4s;
+}
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  100% { transform: translateX(0); }
+}
+</style>
+</head>
+<body>
+<u>11. Pause a CSS animation when the mouse hovers over an element</u><br><br>
+    <div class="box"></div><br><br><hr>
+
+
+<u>12. Change animation speed using a button click</u><br><br>
+<button onclick="speedUp()">Speed Up</button>
+<div class="box1"></div>
+
+<script>
+function speedUp() {
+  document.querySelector(".box1").classList.toggle("fast");
+}
+</script><br><br><hr>
+
+
+<u>13. Create an animation that runs only once when the page loads</u><br><br>
+<div class="once"></div><br><br><hr>
+
+
+<u>14. Create a div that alternates between two positions using animation-direction</u><br><br>
+<div class="alt"></div><br><br><hr>
+
+
+<u>15. Create a CSS animation that starts after a delay</u><br><br>
+<div class="delay"></div><br><br><hr>
+
+
+<u>16. Trigger animation by adding and removing a class using JavaScript</u><br><br>
+<button onclick="animateBox()">Animate</button><br><br>
+<div class="box2"></div>
+
+<script>
+function animateBox() {
+  const box = document.querySelector(".box2");
+  box.classList.add("animate");
+  setTimeout(() => box.classList.remove("animate"), 600);
+}
+</script><br><br><hr>
+
+
+<u>17. Create a hover animation that uses both scale and rotate</u><br><br>
+<div class="card"></div><br><br><hr>
+
+
+<u>18. Create a text typing-like effect using CSS animation</u><br><br>
+<div class="typing">Hello World</div><br><br><hr>
+
+
+<u>19. Animate background color gradient using keyframes</u><br><br>
+<div class="gradient"></div><br><br><hr>
+
+
+<u>20. Create a box that shakes when a button is clicked</u><br><br>
+<button onclick="shakeBox()">Shake</button><br><br>
+<div class="box3"></div>
+
+<script>
+function shakeBox() {
+  const box = document.querySelector(".box3");
+  box.classList.add("shake");
+  setTimeout(() => box.classList.remove("shake"), 400);
+}
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
